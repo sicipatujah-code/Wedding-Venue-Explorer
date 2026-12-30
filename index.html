@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2eee5">
+  <title>Nayla &amp; Arga · The Wedding Estate</title>
+  <meta name="description" content="Jelajahi venue pernikahan Nayla dan Arga, dan konfirmasi kehadiran Anda.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/dollhouse.webp" as="image">
+</head>
+
+<body data-view="model">
+  <main class="experience" aria-label="Undangan pernikahan interaktif">
+    <div class="scenery" id="scenery" aria-hidden="true">
+      <div id="visual" class="visual">
+        <div class="photo photo-a" id="photo-a"></div>
+        <div class="photo photo-b" id="photo-b"></div><canvas id="scene-canvas"></canvas>
+        <div class="sunset"></div>
+        <div class="light-vignette"></div>
+        <div id="petals" class="petals"></div>
+      </div>
+      <div class="walk-shade"></div>
+    </div>
+    <header class="topbar">
+      <button class="monogram" id="home" aria-label="Kembali ke miniatur"><span>N<span
+            class="amp">&amp;</span>A</span><small>22 · 08 · 2027</small></button>
+      <nav class="view-selector" aria-label="Mode jelajah">
+        <button type="button" data-view="model" aria-pressed="true"><span class="mode-icon">◈</span>
+          Miniatur</button><button type="button" data-view="walk" aria-pressed="false"><span class="mode-icon">↗</span>
+          Jelajahi</button><button type="button" data-view="plan" aria-pressed="false"><span class="mode-icon">▦</span>
+          Denah</button>
+      </nav>
+      <button class="rsvp-open button dark" data-dialog="rsvp-dialog"><span class="rsvp-text">Konfirmasi
+          Kehadiran</span><span class="rsvp-short">RSVP</span><span class="arrow" aria-hidden="true">↗</span></button>
+    </header>
+    <section class="intro" aria-live="polite">
+      <div class="eyebrow"><span class="tiny-dot"></span><span id="eyebrow">THE WEDDING ESTATE</span></div>
+      <h1 id="heading">Nayla<span class="script"> &amp;</span><br>Arga.</h1>
+      <p class="lead" id="description">Sebuah hari, sebuah tempat, seribu kenangan. Kami mengundang Anda untuk
+        menjelajahi perjalanan cinta kami.</p>
+      <div class="guest" id="guest-block"><span>Kepada Yth.</span><strong id="guest-name">Bapak/Ibu/Saudara/i</strong>
+      </div>
+      <button class="button dark start" id="start">Buka Undangan <span class="arrow">↗</span></button>
+      <div class="stop-counter" id="stop-counter" hidden><span id="stop-num">01</span><span
+          class="counter-rule"></span><span>05</span></div>
+    </section>
+    <section class="plan-board" id="plan-board" aria-label="Denah ilustrasi venue" hidden>
+      <div class="plan-title">DENAH VENUE <span>ILUSTRASI</span></div>
+      <div class="plan-layout">
+        <div class="plan-garden"></div>
+        <div class="plan-hall"></div>
+        <div class="plan-trees"></div>
+        <div class="plan-path"></div>
+        <button class="plan-zone zone-0" data-stop="0"><span class="zone-icon">⌂</span><span>Gerbang</span></button>
+        <button class="plan-zone zone-1" data-stop="1"><span class="zone-icon">◇</span><span>Akad</span></button>
+        <button class="plan-zone zone-2" data-stop="2"><span class="zone-icon">✦</span><span>Resepsi</span></button>
+        <button class="plan-zone zone-3" data-stop="3"><span class="zone-icon">❋</span><span>Taman</span></button>
+        <button class="plan-zone zone-4" data-stop="4"><span class="zone-icon">♡</span><span>Paviliun</span></button>
+        <div class="plan-entrance">MASUK ↑</div>
+      </div>
+      <p class="plan-caption">Pilih salah satu tempat untuk memulai perjalanan.</p>
+    </section>
+    <div class="pins" id="pins" aria-label="Penanda lokasi"></div>
+    <aside class="settings" aria-label="Pengaturan suasana venue">
+      <div class="settings-head"><span>Suasana</span><button id="settings-toggle" type="button"
+          aria-controls="settings-body" aria-expanded="true" title="Sembunyikan pengaturan">−</button></div>
+      <div id="settings-body">
+        <button class="switch" data-setting="lights" role="switch" aria-checked="true"><span><i>☀</i> Cahaya
+            hangat</span><span class="track"></span></button>
+        <button class="switch" data-setting="petals" role="switch" aria-checked="true"><span><i>❋</i> Kelopak
+            bunga</span><span class="track"></span></button>
+        <button class="switch" data-setting="pins" role="switch" aria-checked="true"><span><i>⊙</i> Penanda
+            lokasi</span><span class="track"></span></button>
+      </div>
+    </aside>
+    <button class="mini-map" id="map-button" aria-label="Buka denah venue">
+      <div class="mini-title"><span>DENAH VENUE</span><span>↗</span></div>
+      <div class="mini-plan">
+        <div class="mini-road"></div>
+        <div class="mini-area m0"></div>
+        <div class="mini-area m1"></div>
+        <div class="mini-area m2"></div>
+        <div class="mini-area m3"></div>
+        <div class="mini-area m4"></div>
+        <div class="map-dot" id="map-dot"><span></span></div>
+      </div>
+      <div class="mini-caption"><span class="dot-now"></span><span id="map-place">Gerbang</span><span
+          class="mini-text">Anda di sini</span></div>
+    </button>
+    <div class="hint" id="hint"><span class="keycap">W / S</span><span>Berpindah · Geser untuk melihat sekitar</span>
+    </div>
+    <footer class="dock">
+      <div class="dock-left"><span class="dot-now"></span><span id="dock-status">Pilih lokasi untuk menjelajahi
+          venue</span></div>
+      <nav class="stops" id="stops" aria-label="Lokasi">
+        <button data-stop="0"><span class="stop-icon">⌂</span><span>Gerbang</span></button><button data-stop="1"><span
+            class="stop-icon">◇</span><span>Akad</span></button><button data-stop="2"><span
+            class="stop-icon">✦</span><span>Resepsi</span></button><button data-stop="3"><span
+            class="stop-icon">❋</span><span>Taman</span></button><button data-stop="4"><span
+            class="stop-icon">♡</span><span>Paviliun</span></button>
+      </nav>
+      <div class="dock-right"><button class="icon-btn" id="prev" aria-label="Lokasi sebelumnya">←</button><button
+          class="icon-btn" id="next" aria-label="Lokasi berikutnya">→</button></div>
+    </footer>
+    <div class="model-caption" id="model-caption"><span>22 Agustus 2027</span><span
+        class="divider"></span><span>Bandung, Jawa Barat</span></div>
+    <div class="arrival" id="arrival" aria-live="polite" hidden>Menuju lokasi…</div>
+  </main>
+  <dialog class="panel" id="info-dialog">
+    <div class="panel-inner"><button class="close" data-close aria-label="Tutup informasi">×</button><img id="info-img"
+        class="panel-photo" alt="">
+      <div class="panel-content">
+        <div class="eyebrow" id="info-label"></div>
+        <h2 id="info-title"></h2>
+        <p id="info-text"></p>
+        <div id="info-details"></div>
+        <div class="panel-actions" id="info-actions"></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="panel rsvp-panel" id="rsvp-dialog">
+    <div class="panel-inner"><button class="close" data-close aria-label="Tutup RSVP">×</button>
+      <div class="rsvp-banner">
+        <div class="eyebrow">22 AGUSTUS 2027</div>
+        <h2>Save our <em>date.</em></h2>
+        <div class="countdown" aria-label="Hitung mundur">
+          <div><b data-count="days">00</b><span>Hari</span></div>
+          <div><b data-count="hours">00</b><span>Jam</span></div>
+          <div><b data-count="minutes">00</b><span>Menit</span></div>
+          <div><b data-count="seconds">00</b><span>Detik</span></div>
+        </div>
+      </div>
+      <div class="panel-content">
+        <h3>Konfirmasi kehadiran</h3>
+        <p>Doa dan kehadiran Anda adalah hadiah terindah bagi kami.</p>
+        <form id="rsvp-form"><label for="name">Nama lengkap</label><input id="name" name="name" required maxlength="90"
+            autocomplete="name" placeholder="Nama Anda"><label for="attendance">Kehadiran</label><select id="attendance"
+            required>
+            <option value="">Pilih kehadiran</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak hadir">Tidak hadir</option>
+          </select><label for="guests">Jumlah tamu</label><select id="guests">
+            <option value="1">1 orang</option>
+            <option value="2">2 orang</option>
+            <option value="3">3 orang</option>
+          </select><label for="wish">Ucapan &amp; doa (opsional)</label><textarea id="wish" rows="3" maxlength="500"
+            placeholder="Tulis ucapan Anda"></textarea><button class="button dark full" type="submit">Simpan konfirmasi
+            <span>↗</span></button>
+          <p class="demo-note">Demo: konfirmasi tersimpan di perangkat ini, belum dikirim kepada mempelai.</p>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="panel gallery-panel" id="gallery-dialog">
+    <div class="panel-inner"><button class="close" data-close aria-label="Tutup galeri">×</button>
+      <div class="panel-content">
+        <div class="eyebrow">GALERI</div>
+        <h2>Our little <em>forever.</em></h2>
+        <p>Ilustrasi kenangan perjalanan kami.</p>
+        <div class="gallery"><img src="assets/couple.webp" alt="Ilustrasi pasangan"><img src="assets/garden.webp"
+            alt="Ilustrasi taman"><img src="assets/detail.webp" alt="Ilustrasi detail pernikahan"><img
+            src="assets/rings.webp" alt="Ilustrasi cincin"></div>
+      </div>
+    </div>
+  </dialog>
+  <noscript>
+    <div class="nojs">
+      <h1>Nayla &amp; Arga</h1>
+      <p>Minggu, 22 Agustus 2027 — Bandung, Jawa Barat</p>
+      <p>Akad 08.00 WIB · Resepsi 11.00–14.00 WIB. Aktifkan JavaScript untuk menjelajahi undangan interaktif.</p>
+    </div>
+  </noscript>
+  <script src="app.js"></script>
+  <script type="module" src="scene.js"></script>
+</body>
+
+</html>
